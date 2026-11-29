@@ -16,16 +16,25 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Descargar archivos del repositorio
+      - name: Descargar archivos
         uses: actions/checkout@v4
 
-      - name: Crear archivo McAddon
+      - name: Validar estructura
+        run: |
+          test -f Jerry_BP/manifest.json
+          test -f Jerry_BP/scripts/main.js
+
+      - name: Crear McAddon
         run: |
           mkdir -p salida
           cd Jerry_BP
-          zip -r ../salida/Jerry_AI_Companion_v0.4.mcaddon .
+          zip -X -r ../salida/Jerry_AI_Companion_v0.4.mcaddon manifest.json scripts
 
-      - name: Publicar McAddon para descargar
+      - name: Comprobar archivo
+        run: |
+          unzip -t salida/Jerry_AI_Companion_v0.4.mcaddon
+
+      - name: Publicar McAddon
         uses: actions/upload-artifact@v4
         with:
           name: Jerry_AI_Companion_v0.4
