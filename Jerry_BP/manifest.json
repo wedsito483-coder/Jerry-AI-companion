@@ -1,0 +1,31 @@
+
+{
+  "format_version": 2,
+  "header": {
+    "name": "Jerry AI Companion",
+    "description": "Jerry, tu compañero lobo",
+    "uuid": "c8e35c5e-1d4b-4f9b-8a7a-3e6d6c2d1a41",
+    "version": [0, 4, 0],
+    "min_engine_version": [1, 21, 80]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "9a1d7f63-6a52-4d1c-9d0a-7f3a8b2c4e51",
+      "version": [0, 4, 0]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "5b8c2d91-3e7a-4f6b-9c1d-2a8e5f7b3c40",
+      "version": [0, 4, 0],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "1.13.0"
+    }
+  ]
+}
