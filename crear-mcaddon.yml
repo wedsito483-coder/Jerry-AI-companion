@@ -16,19 +16,32 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Descargar archivos del repositorio
+      - name: Descargar archivos
         uses: actions/checkout@v4
 
-      - name: Crear archivo McAddon
+      - name: Validar archivos
         run: |
-          mkdir -p salida
-          cd Jerry_BP
-          zip -r ../salida/Jerry_AI_Companion_v0.4.mcaddon .
+          test -f Jerry_BP/manifest.json
+          test -f Jerry_BP/scripts/main.js
 
-      - name: Publicar McAddon para descargar
+      - name: Crear paquete MCPACK
+        run: |
+          mkdir -p salida paquete
+          cd Jerry_BP
+          zip -X -r ../paquete/Jerry_BP.mcpack manifest.json scripts
+          cd ..
+
+      - name: Crear archivo MCADDON
+        run: |
+          cp paquete/Jerry_BP.mcpack salida/
+          cd salida
+          zip -X Jerry_AI_Companion_v0.5.mcaddon Jerry_BP.mcpack
+          unzip -t Jerry_AI_Companion_v0.5.mcaddon
+
+      - name: Publicar archivo
         uses: actions/upload-artifact@v4
         with:
-          name: Jerry_AI_Companion_v0.4
-          path: salida/Jerry_AI_Companion_v0.4.mcaddon
+          name: Jerry_AI_Companion_v0.5
+          path: salida/Jerry_AI_Companion_v0.5.mcaddon
           if-no-files-found: error
           retention-days: 30
