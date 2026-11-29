@@ -1,0 +1,34 @@
+
+name: Crear McAddon de Jerry
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "Jerry_BP/**"
+      - ".github/workflows/crear-mcaddon.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  crear-mcaddon:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar archivos del repositorio
+        uses: actions/checkout@v4
+
+      - name: Crear archivo McAddon
+        run: |
+          mkdir -p salida
+          cd Jerry_BP
+          zip -r ../salida/Jerry_AI_Companion_v0.4.mcaddon .
+
+      - name: Publicar McAddon para descargar
+        uses: actions/upload-artifact@v4
+        with:
+          name: Jerry_AI_Companion_v0.4
+          path: salida/Jerry_AI_Companion_v0.4.mcaddon
+          if-no-files-found: error
+          retention-days: 30
